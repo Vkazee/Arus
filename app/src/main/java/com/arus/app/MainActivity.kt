@@ -69,7 +69,7 @@ class Store(ctx: Context) {
     private val sp = ctx.getSharedPreferences("p", 0)
     var theme by mutableIntStateOf(sp.getInt("t", 0))
     init { try { load(file.readText()) } catch (e: Exception) { accs.add(Acc(1, "Tunai", "Tunai", 0, 0)) } }
-    fun setTheme(v: Int) { theme = v; sp.edit().putInt("t", v).apply() }
+    fun chooseTheme(v: Int) { theme = v; sp.edit().putInt("t", v).apply() }
     fun load(s: String) {
         val o = JSONObject(s); val a = o.getJSONArray("a"); val t = o.getJSONArray("t")
         val na = (0 until a.length()).map { i -> a.getJSONObject(i).let { x -> Acc(x.getLong("id"), x.getString("n"), x.getString("g"), x.getLong("i"), x.optLong("tg")) } }
@@ -277,7 +277,7 @@ class MainActivity : ComponentActivity() {
 @Composable fun SettingsTab(st: Store, addAcc: () -> Unit, exp: () -> Unit, imp: () -> Unit) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Title("Pengaturan")
-        Group("Tampilan") { Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("Sistem", "Terang", "Gelap").forEachIndexed { i, s -> Chip(s, st.theme == i) { st.setTheme(i) } } } }
+        Group("Tampilan") { Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf("Sistem", "Terang", "Gelap").forEachIndexed { i, s -> Chip(s, st.theme == i) { st.chooseTheme(i) } } } }
         Group("Aset") { Item(Icons.Filled.Add, "Tambah aset", "Rekening, dompet, tabungan, dan lainnya", addAcc) }
         Group("Cadangan") {
             Item(Icons.Filled.FileUpload, "Ekspor data", "Simpan cadangan ke file JSON", exp)
